@@ -1,21 +1,18 @@
-"""Deny Everything: a golden retriever sits proudly in exploded sofa
-cushion fluff, denying everything. Writes the entry picture (1024x1024
-JPEG bytes) to /output/entry.png."""
-import base64
+"""Deny Everything: golden retriever amid an exploded sofa cushion.
+Copies the entry picture (1024x1024 JPEG) to /output/entry.png."""
 import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from image_data import DATA
 
 
 def main():
+    here = os.path.dirname(os.path.abspath(__file__))
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.png")
-    with open(path, "wb") as fh:
-        fh.write(base64.b64decode("".join(DATA)))
-    os.chmod(path, 0o644)
+    with open(os.path.join(here, "entry.jpg"), "rb") as fh:
+        data = fh.read()
+    out_path = os.path.join(out_dir, "entry.png")
+    with open(out_path, "wb") as fh:
+        fh.write(data)
+    os.chmod(out_path, 0o644)
 
 
 if __name__ == "__main__":
